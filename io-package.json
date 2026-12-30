@@ -1,0 +1,93 @@
+{
+    "common": {
+        "name": "light-profiles",
+        "version": "0.0.1",
+        "news": {
+            "0.0.1": {
+                "en": "initial release",
+                "de": "Erstveröffentlichung",
+                "ru": "Начальная версия",
+                "pt": "lançamento inicial",
+                "nl": "Eerste uitgave",
+                "fr": "Première version",
+                "it": "Versione iniziale",
+                "es": "Versión inicial",
+                "pl": "Pierwsze wydanie",
+                "uk": "Початкова версія",
+                "zh-cn": "首次出版"
+            }
+        },
+        "titleLang": {
+            "en": "Light Profiles",
+            "de": "Lichtprofile",
+            "ru": "Light Profiles",
+            "pt": "Light Profiles",
+            "nl": "Light Profiles",
+            "fr": "Light Profiles",
+            "it": "Light Profiles",
+            "es": "Light Profiles",
+            "pl": "Light Profiles",
+            "uk": "Light Profiles",
+            "zh-cn": "Light Profiles"
+        },
+        "desc": {
+            "en": "Adaptive lighting: apply time-of-day light profiles when a lamp is turned on",
+            "de": "Adaptive Beleuchtung: tageszeitabhängige Lichtprofile beim Einschalten einer Lampe anwenden",
+            "ru": "Адаптивное освещение: профили по времени суток при включении лампы",
+            "pt": "Iluminação adaptativa: aplica perfis por hora do dia quando uma lâmpada é ligada",
+            "nl": "Adaptieve verlichting: pas lichtprofielen per tijdstip toe bij het inschakelen",
+            "fr": "Éclairage adaptatif : applique des profils selon l'heure à l'allumage d'une lampe",
+            "it": "Illuminazione adattiva: applica profili orari all'accensione di una lampada",
+            "es": "Iluminación adaptativa: aplica perfiles según la hora al encender una lámpara",
+            "pl": "Oświetlenie adaptacyjne: profile zależne od pory dnia po włączeniu lampy",
+            "uk": "Адаптивне освітлення: профілі за часом доби під час увімкнення лампи",
+            "zh-cn": "自适应照明：开灯时应用按时段设置的灯光配置"
+        },
+        "authors": ["Your Name <you@example.com>"],
+        "keywords": ["light", "adaptive lighting", "matter", "color temperature"],
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "light-profiles.png",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/your-github-user/ioBroker.light-profiles/main/admin/light-profiles.png",
+        "readme": "https://github.com/your-github-user/ioBroker.light-profiles/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "nogit": true,
+        "mode": "daemon",
+        "type": "lighting",
+        "compact": true,
+        "connectionType": "local",
+        "dataSource": "push",
+        "adminUI": {
+            "config": "json"
+        },
+        "dependencies": [
+            {
+                "js-controller": ">=6.0.11"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=7.6.20"
+            }
+        ],
+        "messagebox": true,
+        "supportedMessages": {
+            "custom": true,
+            "help": true,
+            "stateUsages": true
+        }
+    },
+    "native": {
+        "profiles": [],
+        "slots": [],
+        "lamps": [],
+        "settleMs": 500
+    },
+    "objects": [],
+    "instanceObjects": []
+}

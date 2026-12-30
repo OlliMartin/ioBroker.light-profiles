@@ -1,0 +1,230 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "_profiles": {
+            "type": "panel",
+            "label": "Profiles",
+            "items": {
+                "_h1": {
+                    "type": "staticText",
+                    "text": "profilesHelp",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "profiles": {
+                    "type": "table",
+                    "uniqueColumns": ["name"],
+                    "items": [
+                        {
+                            "attr": "name",
+                            "type": "text",
+                            "title": "Name",
+                            "width": "70%",
+                            "default": "",
+                            "validator": "!!data.name && data.name.trim() === data.name",
+                            "validatorNoSaveOnError": true
+                        },
+                        {
+                            "attr": "_next",
+                            "type": "sendTo",
+                            "label": "Next slot",
+                            "title": "Cycle",
+                            "width": "30%",
+                            "command": "cycleProfile",
+                            "jsonData": "{\"profile\": ${JSON.stringify(data.name)}}",
+                            "variant": "outlined"
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_h2": {
+                    "type": "header",
+                    "text": "Time slots",
+                    "size": 4,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_h3": {
+                    "type": "staticText",
+                    "text": "slotsHelp",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "slots": {
+                    "type": "table",
+                    "clone": true,
+                    "items": [
+                        {
+                            "attr": "profile",
+                            "type": "selectSendTo",
+                            "title": "Profile",
+                            "width": "22%",
+                            "command": "getProfileOptions",
+                            "jsonData": "{\"names\": ${JSON.stringify((globalData.profiles || []).map(p => p.name))}}",
+                            "noTranslation": true,
+                            "default": ""
+                        },
+                        {
+                            "attr": "start",
+                            "type": "text",
+                            "title": "Start (HH:MM)",
+                            "width": "14%",
+                            "default": "07:00",
+                            "validator": "/^([01]?\\d|2[0-3]):[0-5]\\d$/.test(data.start)",
+                            "validatorNoSaveOnError": true
+                        },
+                        {
+                            "attr": "dimmer",
+                            "type": "text",
+                            "title": "Dimmer %",
+                            "width": "14%",
+                            "validator": "data.dimmer === undefined || data.dimmer === '' || (Number(data.dimmer) >= 1 && Number(data.dimmer) <= 100)",
+                            "validatorNoSaveOnError": true,
+                            "default": ""
+                        },
+                        {
+                            "attr": "temperature",
+                            "type": "text",
+                            "title": "Temperature K",
+                            "width": "14%",
+                            "validator": "data.temperature === undefined || data.temperature === '' || (Number(data.temperature) >= 1000 && Number(data.temperature) <= 20000)",
+                            "validatorNoSaveOnError": true,
+                            "default": ""
+                        },
+                        {
+                            "attr": "hue",
+                            "type": "text",
+                            "title": "Hue",
+                            "width": "14%",
+                            "validator": "data.hue === undefined || data.hue === '' || (Number(data.hue) >= 0 && Number(data.hue) <= 360)",
+                            "validatorNoSaveOnError": true,
+                            "default": ""
+                        },
+                        {
+                            "attr": "saturation",
+                            "type": "text",
+                            "title": "Saturation %",
+                            "width": "14%",
+                            "validator": "data.saturation === undefined || data.saturation === '' || (Number(data.saturation) >= 0 && Number(data.saturation) <= 100)",
+                            "validatorNoSaveOnError": true,
+                            "default": ""
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                }
+            }
+        },
+        "_lamps": {
+            "type": "panel",
+            "label": "Lamps",
+            "items": {
+                "_h4": {
+                    "type": "staticText",
+                    "text": "lampsHelp",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_search": {
+                    "type": "sendTo",
+                    "label": "Search lamps",
+                    "command": "discoverLamps",
+                    "jsonData": "{\"lamps\": ${JSON.stringify(data.lamps || [])}}",
+                    "useNative": true,
+                    "variant": "contained",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "lamps": {
+                    "type": "table",
+                    "uniqueColumns": ["id"],
+                    "items": [
+                        {
+                            "attr": "name",
+                            "type": "text",
+                            "title": "Name",
+                            "width": "20%",
+                            "readOnly": true,
+                            "filter": true,
+                            "sort": true
+                        },
+                        {
+                            "attr": "id",
+                            "type": "text",
+                            "title": "Object ID",
+                            "width": "28%",
+                            "readOnly": true,
+                            "filter": true,
+                            "sort": true
+                        },
+                        {
+                            "attr": "capabilities",
+                            "type": "text",
+                            "title": "Capabilities",
+                            "width": "22%",
+                            "readOnly": true
+                        },
+                        {
+                            "attr": "profile",
+                            "type": "selectSendTo",
+                            "title": "Profile",
+                            "width": "20%",
+                            "command": "getProfileOptions",
+                            "jsonData": "{\"names\": ${JSON.stringify((globalData.profiles || []).map(p => p.name))}}",
+                            "noTranslation": true,
+                            "default": ""
+                        },
+                        {
+                            "attr": "keepExplicit",
+                            "type": "checkbox",
+                            "title": "Keep commanded values",
+                            "width": "10%",
+                            "default": false
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "settleMs": {
+                    "type": "number",
+                    "label": "Delay after switching on (ms)",
+                    "help": "settleHelp",
+                    "min": 0,
+                    "max": 10000,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "newLine": true
+                }
+            }
+        }
+    }
+}

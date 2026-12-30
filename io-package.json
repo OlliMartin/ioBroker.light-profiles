@@ -56,7 +56,7 @@
         "readme": "https://github.com/your-github-user/ioBroker.light-profiles/blob/main/README.md",
         "loglevel": "info",
         "tier": 3,
-        "nogit": true,
+        "nogit": false,
         "mode": "daemon",
         "type": "lighting",
         "compact": true,

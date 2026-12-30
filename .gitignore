@@ -17,5 +17,3 @@ Thumbs.db
 admin/i18n/flat.txt
 admin/i18n/*/flat.txt
 
-# adapter code, built from src with "npm run build" (io-package.json: common.nogit)
-build/
